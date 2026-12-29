@@ -52,3 +52,40 @@ Branches on karnataka, in ~/.cache/ksrc/linux: x13s-camcc, x13s-camss.
 Default boot entry: `camfix2.conf` (7.3.11 plus both fixes).
 Stock kernel: pick "postmarketOS" in the boot menu, or
 `sudo bootctl set-default pmos.conf`.
+
+## Colour tuning (`ov5675.yaml`)
+
+Install: `sudo cp ov5675.yaml /usr/share/libcamera/ipa/softisp/ov5675.yaml`, then
+`systemctl --user restart wireplumber`. Needs libcamera 0.8 or newer.
+
+The colour matrix is the full-strength ColorChecker solution from
+[tihonove/x13s-camera-tuning](https://github.com/tihonove/x13s-camera-tuning)
+(CC0). Benchmark: the book cover of Fisher-Price "Whose Hat Is That?" held
+still in front of the camera, compared with its published cover image
+(Open Library, ISBN 0887434371) after a perspective alignment. Colour error
+in CIELAB dE, 11 flat patches, brightness normalised, repeat captures agree to
+0.1:
+
+| Matrix | dE | saturation vs cover |
+|---|---|---|
+| none | 38.5 | 0.27 |
+| half strength + warmth (the original file) | 33.8 | 0.40 |
+| **full strength (this file)** | **29.2** | 0.50 |
+| fitted on the book | 29.0 | 0.51 |
+
+Skin tones are unchanged by the stronger matrix (dE 7). A matrix fitted on the
+book comes out almost identical to the ColorChecker one.
+
+Not changed, on purpose:
+- libcamera 0.8 ignores `Adjust` (contrast, gamma, saturation) in the tuning
+  file; it needs the patched libcamera from the repo above.
+- `Agc: relativeLuminanceTarget` works but brightens by clipping: 0.20 gives
+  dE 27.4 with 2.6% of pixels clipped (0.3% at the default), 0.25 clips 8%.
+
+What is left: saturation is still half of the cover's, lightness is
+compressed, and blues are shifted about 35 degrees towards cyan. A 3x3 matrix
+can't fix that. The glossy film on the book also adds glare, so some of it is
+the benchmark itself.
+
+`benchmark/` holds the scripts (`hom.py` aligns, `cmp3.py` scores). They expect
+raw captures from `cam --file` and the cover image.
