@@ -1,0 +1,151 @@
+STEP 1 07:48:49 77633c77eee37ddc160493a4cf6070c166f47dc0 Merge tag 'bitmap-for-6.18' of https://github.com/norov/linux
+BUILDING 77633c77eee3 2025-10-02 Merge tag 'bitmap-for-6.18' of https://github.com/norov/linux
+BUILD-OK
+INSTALLED 6.17.0-bis
+first=ok
+reopen1=ok (was suspended)
+RESULT 77633c77eee37ddc160493a4cf6070c166f47dc0 FAIL (6.17.0-bis, ssh=255)
+VERDICT skip
+Bisecting: 472 revisions left to test after this (roughly 9 steps)
+[3ce3f569991347d2085925041f4932232da43bcf] PM: core: Add two macros for walking device links
+STEP 2 08:10:16 3ce3f569991347d2085925041f4932232da43bcf PM: core: Add two macros for walking device links
+BUILDING 3ce3f5699913 2025-09-06 PM: core: Add two macros for walking device links
+BUILD-OK
+INSTALLED 6.17.0-rc4-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 3ce3f569991347d2085925041f4932232da43bcf PASS (6.17.0-rc4-bis, ssh=0)
+VERDICT good
+Bisecting: 472 revisions left to test after this (roughly 9 steps)
+[56737edda7db58549550776092da12fe03600399] clk: spacemit: ccu_mix: convert from round_rate() to determine_rate()
+STEP 3 08:24:25 56737edda7db58549550776092da12fe03600399 clk: spacemit: ccu_mix: convert from round_rate() to determine_rate()
+BUILDING 56737edda7db 2025-08-26 clk: spacemit: ccu_mix: convert from round_rate() to determine_rate()
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 56737edda7db58549550776092da12fe03600399 PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 469 revisions left to test after this (roughly 9 steps)
+[086079090571910ead0510e756cea14ff3759d4e] arm64: dts: qcom: sm8650: Additionally manage MXC power domain in videocc
+STEP 4 08:40:20 086079090571910ead0510e756cea14ff3759d4e arm64: dts: qcom: sm8650: Additionally manage MXC power domain in videocc
+BUILDING 086079090571 2025-09-01 arm64: dts: qcom: sm8650: Additionally manage MXC power domain in videocc
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 086079090571910ead0510e756cea14ff3759d4e PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 377 revisions left to test after this (roughly 9 steps)
+[f79e772258df311c2cb21594ca0996318e720d28] Merge tag 'media/v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media
+STEP 5 08:54:44 f79e772258df311c2cb21594ca0996318e720d28 Merge tag 'media/v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media
+BUILDING f79e772258df 2025-10-02 Merge tag 'media/v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media
+BUILD-OK
+INSTALLED 6.17.0-bis
+first=ok
+reopen1=FAIL(0) (was suspended)
+reopen2=FAIL(0) (was error)
+RESULT f79e772258df311c2cb21594ca0996318e720d28 FAIL (6.17.0-bis, ssh=0)
+VERDICT bad
+Bisecting: 232 revisions left to test after this (roughly 8 steps)
+[991053178e08fb4d1f80398367db05c2cc4f20b4] Merge tag 'pm-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm
+STEP 6 09:09:03 991053178e08fb4d1f80398367db05c2cc4f20b4 Merge tag 'pm-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm
+BUILDING 991053178e08 2025-10-01 Merge tag 'pm-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm
+BUILD-OK
+INSTALLED 6.17.0-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 991053178e08fb4d1f80398367db05c2cc4f20b4 PASS (6.17.0-bis, ssh=0)
+VERDICT good
+Bisecting: 115 revisions left to test after this (roughly 7 steps)
+[5ab67bad49fa3f2a6b8fcab988e36f2e885ea0fa] Merge tag 'qcom-arm64-for-6.18-2' of https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux into soc/dt
+STEP 7 09:24:42 5ab67bad49fa3f2a6b8fcab988e36f2e885ea0fa Merge tag 'qcom-arm64-for-6.18-2' of https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux into soc/dt
+BUILDING 5ab67bad49fa 2025-09-23 Merge tag 'qcom-arm64-for-6.18-2' of https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux into soc/dt
+BUILD-OK
+INSTALLED 6.17.0-rc4-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 5ab67bad49fa3f2a6b8fcab988e36f2e885ea0fa PASS (6.17.0-rc4-bis, ssh=0)
+VERDICT good
+Bisecting: 57 revisions left to test after this (roughly 6 steps)
+[17ad461622f4549ab7b21e5fb611e485fea21af2] media: qcom: camss: remove .link_entities callback
+STEP 8 09:41:04 17ad461622f4549ab7b21e5fb611e485fea21af2 media: qcom: camss: remove .link_entities callback
+BUILDING 17ad461622f4 2025-09-09 media: qcom: camss: remove .link_entities callback
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=FAIL(0) (was suspended)
+reopen2=FAIL(0) (was error)
+RESULT 17ad461622f4549ab7b21e5fb611e485fea21af2 FAIL (6.17.0-rc1-bis, ssh=0)
+VERDICT bad
+Bisecting: 28 revisions left to test after this (roughly 5 steps)
+[85c853b7043657dd5c4965fc7e694b41a8f1ce87] media: venus: Define minimum valid firmware version
+STEP 9 09:56:29 85c853b7043657dd5c4965fc7e694b41a8f1ce87 media: venus: Define minimum valid firmware version
+BUILDING 85c853b70436 2025-09-09 media: venus: Define minimum valid firmware version
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 85c853b7043657dd5c4965fc7e694b41a8f1ce87 PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 13 revisions left to test after this (roughly 4 steps)
+[ce63fbdf849f52584d9b5d9a4cc23cbc88746c30] media: qcom: camss: csiphy-3ph: Add CSIPHY 2ph DPHY v2.0.1 init sequence
+STEP 10 10:13:34 ce63fbdf849f52584d9b5d9a4cc23cbc88746c30 media: qcom: camss: csiphy-3ph: Add CSIPHY 2ph DPHY v2.0.1 init sequence
+BUILDING ce63fbdf849f 2025-09-09 media: qcom: camss: csiphy-3ph: Add CSIPHY 2ph DPHY v2.0.1 init sequence
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT ce63fbdf849f52584d9b5d9a4cc23cbc88746c30 PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[e7b59e1d06fb6c3b9c0dc08d4479756654de711e] media: qcom: camss: Add support for VFE 690
+STEP 11 10:27:36 e7b59e1d06fb6c3b9c0dc08d4479756654de711e media: qcom: camss: Add support for VFE 690
+BUILDING e7b59e1d06fb 2025-09-09 media: qcom: camss: Add support for VFE 690
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=FAIL(0) (was suspended)
+reopen2=FAIL(0) (was error)
+RESULT e7b59e1d06fb6c3b9c0dc08d4479756654de711e FAIL (6.17.0-rc1-bis, ssh=0)
+VERDICT bad
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[5f4ba689e7f329c163cda66d874177da300ad64c] media: qcom: camss: Add qcom,sa8775p-camss compatible
+STEP 12 10:42:09 5f4ba689e7f329c163cda66d874177da300ad64c media: qcom: camss: Add qcom,sa8775p-camss compatible
+BUILDING 5f4ba689e7f3 2025-09-09 media: qcom: camss: Add qcom,sa8775p-camss compatible
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 5f4ba689e7f329c163cda66d874177da300ad64c PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[7803b63a1640a0a39e3ebad487b33cb2d26e778b] media: qcom: camss: Add support for CSIPHY (v1.3.0)
+STEP 13 10:59:43 7803b63a1640a0a39e3ebad487b33cb2d26e778b media: qcom: camss: Add support for CSIPHY (v1.3.0)
+BUILDING 7803b63a1640 2025-09-09 media: qcom: camss: Add support for CSIPHY (v1.3.0)
+BUILD-OK
+INSTALLED 6.17.0-rc1-bis
+first=ok
+reopen1=ok (was suspended)
+reopen2=ok (was suspended)
+RESULT 7803b63a1640a0a39e3ebad487b33cb2d26e778b PASS (6.17.0-rc1-bis, ssh=0)
+VERDICT good
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[ed03e99de0fa7999fcef432aa35b9052d1fed9f1] media: qcom: camss: Add support for CSID 690
+STEP 14 11:15:58 ed03e99de0fa7999fcef432aa35b9052d1fed9f1 media: qcom: camss: Add support for CSID 690
+RESULT ed03e99de0fa7999fcef432aa35b9052d1fed9f1 BUILD-FAILED
+VERDICT skip
+There are only 'skip'ped commits left to test.
+The first 'bad' commit could be any of:
+ed03e99de0fa7999fcef432aa35b9052d1fed9f1
+e7b59e1d06fb6c3b9c0dc08d4479756654de711e
+We cannot bisect more!
+DONE

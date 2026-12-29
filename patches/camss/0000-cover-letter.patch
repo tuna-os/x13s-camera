@@ -1,0 +1,35 @@
+From 2a904c581aaecb930383bfe169ffe6d34a01b4ae Mon Sep 17 00:00:00 2001
+From: James Reilly <jreilly1821@gmail.com>
+Date: Tue, 29 Dec 2026 18:56:51 +0000
+Subject: [PATCH 0/2] arm64: qcom: sc8280xp: Fix reset on first camera capture
+
+On a ThinkPad X13s the first camera capture hard resets the machine.
+Requiring the nominal level for the CAMSS power domains fixes it. The
+binding patch comes first so that the DTS change passes dtbs_check.
+
+Tested on next-20261229: without required-opps the machine resets on the
+first capture, with it six captures with a full power off in between all
+work. 7.3.11 was also tested, together with the separately posted patch
+"clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled".
+
+A fixed level is the simple fix. I do not have the levels needed for each
+VFE clock rate (camcc_ife_0_clk ran at 1.2 GHz in these tests), so I have
+not added an OPP table that scales with the rate. Please tell me if you
+want that instead, or if nominal is too low for any rate.
+
+This series was prepared with an AI assistant (OpenCode with Claude
+Sonnet 5.6), which also ran the tests.
+
+James Reilly (2):
+  media: dt-bindings: qcom,sc8280xp-camss: Allow required-opps
+  arm64: dts: qcom: sc8280xp: Require nominal level for CAMSS
+
+ .../devicetree/bindings/media/qcom,sc8280xp-camss.yaml       | 3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi                       | 5 +++++
+ 2 files changed, 8 insertions(+)
+
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.56.0
+

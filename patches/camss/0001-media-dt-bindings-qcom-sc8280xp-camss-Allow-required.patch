@@ -1,0 +1,35 @@
+From 7b0370739666749a6cb77aa263e36d29d3ea831a Mon Sep 17 00:00:00 2001
+From: James Reilly <jreilly1821@gmail.com>
+Date: Tue, 29 Dec 2026 18:55:27 +0000
+Subject: [PATCH 1/2] media: dt-bindings: qcom,sc8280xp-camss: Allow
+ required-opps
+
+The CAMSS power domains need a minimum performance level to be usable.
+Allow required-opps, with one entry for each of the five power domains,
+so that the level can be described.
+
+This patch was written with an AI assistant (OpenCode with Claude Sonnet
+5.6).
+
+Signed-off-by: James Reilly <jreilly1821@gmail.com>
+---
+ .../devicetree/bindings/media/qcom,sc8280xp-camss.yaml         | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/qcom,sc8280xp-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sc8280xp-camss.yaml
+index 354130aba9fc..b52878ac9773 100644
+--- a/Documentation/devicetree/bindings/media/qcom,sc8280xp-camss.yaml
++++ b/Documentation/devicetree/bindings/media/qcom,sc8280xp-camss.yaml
+@@ -117,6 +117,9 @@ properties:
+       - const: ife3
+       - const: top
+ 
++  required-opps:
++    maxItems: 5
++
+   ports:
+     $ref: /schemas/graph.yaml#/properties/ports
+ 
+-- 
+2.56.0
+
