@@ -53,39 +53,43 @@ Default boot entry: `camfix2.conf` (7.3.11 plus both fixes).
 Stock kernel: pick "postmarketOS" in the boot menu, or
 `sudo bootctl set-default pmos.conf`.
 
-## Colour tuning (`ov5675.yaml`)
+## Webcam picture quality
 
-Install: `sudo cp ov5675.yaml /usr/share/libcamera/ipa/softisp/ov5675.yaml`, then
-`systemctl --user restart wireplumber`. Needs libcamera 0.8 or newer.
+`libcamera/` holds patches on libcamera v0.8.0, and `ov5675.yaml` is the tuning
+that goes with them.
 
-The colour matrix is the full-strength ColorChecker solution from
-[tihonove/x13s-camera-tuning](https://github.com/tihonove/x13s-camera-tuning)
-(CC0). Benchmark: the book cover of Fisher-Price "Whose Hat Is That?" held
-still in front of the camera, compared with its published cover image
-(Open Library, ISBN 0887434371) after a perspective alignment. Colour error
-in CIELAB dE, 11 flat patches, brightness normalised, repeat captures agree to
-0.1:
-
-| Matrix | dE | saturation vs cover |
+| Patch | What it does | Upstream |
 |---|---|---|
-| none | 38.5 | 0.27 |
-| half strength + warmth (the original file) | 33.8 | 0.40 |
-| **full strength (this file)** | **29.2** | 0.50 |
-| fitted on the book | 29.0 | 0.51 |
+| 0001 | Default gamma and contrast from the tuning file | Close to ready |
+| 0002 | Send only gain steps the sensor honours (fixes a once-a-second flicker) | Needs to move into the sensor helper |
+| 0003 | Local tone mapping and corner brightening | Downstream only for now |
 
-Skin tones are unchanged by the stronger matrix (dE 7). A matrix fitted on the
-book comes out almost identical to the ColorChecker one.
+Environment variables, read by the process that runs libcamera (WirePlumber on
+a desktop): `LIBCAMERA_X13S_HDR` (default 0.2) and `LIBCAMERA_X13S_SHADING`
+(default 1.0). 0 turns either off.
 
-Not changed, on purpose:
-- libcamera 0.8 ignores `Adjust` (contrast, gamma, saturation) in the tuning
-  file; it needs the patched libcamera from the repo above.
-- `Agc: relativeLuminanceTarget` works but brightens by clipping: 0.20 gives
-  dE 27.4 with 2.6% of pixels clipped (0.3% at the default), 0.25 clips 8%.
+### Build and try it
 
-What is left: saturation is still half of the cover's, lightness is
-compressed, and blues are shifted about 35 degrees towards cyan. A 3x3 matrix
-can't fix that. The glossy film on the book also adds glare, so some of it is
-the benchmark itself.
+The build steps are at the top of `libcamera/build.sh`. On a bootc system this
+installs into a temporary overlay that a reboot discards:
 
-`benchmark/` holds the scripts (`hom.py` aligns, `cmp3.py` scores). They expect
-raw captures from `cam --file` and the cover image.
+```
+sudo bootc usr-overlay
+lib=/usr/lib/aarch64-linux-gnu
+sudo install -m755 out/libcamera.so.0.8.0 $lib/libcamera.so.0.8.0
+sudo install -m755 out/ipa_softisp.so $lib/libcamera/ipa/ipa_softisp.so
+sudo install -m644 ov5675.yaml /usr/share/libcamera/ipa/softisp/ov5675.yaml
+systemctl --user restart pipewire wireplumber
+```
+
+The build has only the `simple` and `uvcvideo` pipelines.
+
+### Limits
+
+- Tested on one X13s, on one afternoon. The colour fit is a single scene.
+- The corner gain is estimated from that scene. It needs flat-field captures,
+  and should then use libcamera's lens shading tables.
+- There is no noise reduction, and noise is clearly visible indoors.
+
+`benchmark/` holds the scripts used for an earlier, book-cover colour
+comparison (`hom.py` aligns, `cmp3.py` scores).
