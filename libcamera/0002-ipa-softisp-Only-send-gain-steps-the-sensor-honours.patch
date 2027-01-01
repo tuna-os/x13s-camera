@@ -1,0 +1,61 @@
+From 62170e1ac4ad8345f1a86eac324b1d3ab9f1f375 Mon Sep 17 00:00:00 2001
+From: James Reilly <jreilly1821@gmail.com>
+Date: Fri, 1 Jan 2027 19:30:27 +0000
+Subject: [PATCH 2/3] ipa: softisp: Only send gain steps the sensor honours
+
+The ov5675 gain only moves in 1/16 steps per octave (0.5 at 8x, measured by sweeping manual gain). The AGC crept across a step boundary, brightness jumped about 3% and it backed off, roughly once a second. Snap the gain to real steps and hold it until the wanted value is more than 0.75 step away.
+
+Downstream only: this applies the ov5675 step rule to every sensor. Upstream it belongs in the sensor helper.
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+Signed-off-by: James Reilly <jreilly1821@gmail.com>
+---
+ src/ipa/softisp/softisp.cpp | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/src/ipa/softisp/softisp.cpp b/src/ipa/softisp/softisp.cpp
+index 00249a30..a42ba602 100644
+--- a/src/ipa/softisp/softisp.cpp
++++ b/src/ipa/softisp/softisp.cpp
+@@ -5,6 +5,8 @@
+  * Software ISP Image Processing Algorithm module
+  */
+ 
++#include <algorithm>
++#include <cmath>
+ #include <chrono>
+ #include <stdint.h>
+ #include <sys/mman.h>
+@@ -82,6 +84,7 @@ private:
+ 
+ 	/* Local parameter storage */
+ 	struct IPAContext context_;
++	double heldGain_ = 0;
+ };
+ 
+ IPASoftIsp::~IPASoftIsp()
+@@ -253,9 +256,20 @@ void IPASoftIsp::processStats(const uint32_t frame,
+ 		algo->process(context_, frame, frameContext, stats_, metadata);
+ 	metadataReady.emit(frame, metadata);
+ 
++	/*
++	 * OmniVision sensors such as the ov5675 only honour 1/16 steps per
++	 * octave of gain (0.5 at 8x). Send real steps only, and hold the
++	 * current one until the wanted gain is clearly elsewhere, or the AGC
++	 * creeps across a step and the picture pulses.
++	 */
++	const double wanted = std::max<double>(frameContext.agc.gain, 1.0);
++	const double step = std::exp2(std::floor(std::log2(wanted))) / 16;
++	if (std::abs(wanted - heldGain_) >= 0.75 * step)
++		heldGain_ = std::round(wanted / step) * step;
++
+ 	ControlList ctrls(context_.sensorControls);
+ 	agc::prepareControls(ctrls, context_.camHelper.get(),
+-			     frameContext.agc.exposure, frameContext.agc.gain);
++			     frameContext.agc.exposure, heldGain_);
+ 	setSensorControls.emit(ctrls);
+ }
+ 
+-- 
+2.56.0
+
